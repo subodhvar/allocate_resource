@@ -1,0 +1,70 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resource Allocation Engine</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link rel="stylesheet" href="{% static 'allocator/styles.css' %}">
+</head>
+<body>
+<main class="layout">
+    <section class="header">
+        <h1>Resource Allocation Engine</h1>
+        <p>Field service requests assigned to technicians using two algorithms.</p>
+    </section>
+
+    <section class="card controls">
+        <h2>Interactive Controls</h2>
+        <p>Edit weights and scenario JSON, then run both algorithms again.</p>
+        <div class="control-grid">
+            <label>Load Penalty Per Existing Job
+                <input id="weight-load" type="number" step="0.1" value="5.0">
+            </label>
+            <label>Priority Discount Factor
+                <input id="weight-priority-discount" type="number" step="0.1" value="2.0">
+            </label>
+            <label>Unassigned Base Penalty
+                <input id="weight-unassigned-base" type="number" step="1" value="90">
+            </label>
+            <label>Unassigned Priority Penalty
+                <input id="weight-unassigned-priority" type="number" step="1" value="30">
+            </label>
+        </div>
+        <div class="editor-grid">
+            <label>Resources JSON
+                <textarea id="resources-editor" spellcheck="false"></textarea>
+            </label>
+            <label>Requests JSON
+                <textarea id="requests-editor" spellcheck="false"></textarea>
+            </label>
+        </div>
+        <div class="button-row">
+            <button id="run-allocation" type="button">Run Allocation</button>
+            <button id="reset-sample" type="button" class="secondary">Reset Sample Data</button>
+            <span id="run-status" aria-live="polite"></span>
+        </div>
+    </section>
+
+    <section id="metrics"></section>
+
+    <section class="maps-grid">
+        <article class="card">
+            <h2>Greedy Allocation</h2>
+            <div id="map-greedy" class="map"></div>
+            <div id="table-greedy" class="table-wrapper"></div>
+        </article>
+        <article class="card">
+            <h2>Batch Optimal Allocation</h2>
+            <div id="map-batch" class="map"></div>
+            <div id="table-batch" class="table-wrapper"></div>
+        </article>
+    </section>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{% static 'allocator/app.js' %}"></script>
+</body>
+</html>
+

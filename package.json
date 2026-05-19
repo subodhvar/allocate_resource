@@ -1,0 +1,14 @@
+{
+  "name": "resource-allocation-engine-ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Frontend helper package for the Django resource allocation engine",
+  "scripts": {
+    "build": "echo \"No frontend build step required\"",
+    "format": "prettier --write \"allocator/static/allocator/**/*.{js,css}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.5.3"
+  }
+}
+
